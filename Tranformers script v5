@@ -280,8 +280,8 @@ local function ganTesla()
     local kim = Instance.new("Part", cumTesla); kim.Size, kim.CFrame, kim.Color, kim.Material, kim.Anchored = Vector3.new(1.4, 0.1, 0.1)*S, toroidTesla.CFrame*CFrame.new(0, 2.95*S, 0), Color3.fromRGB(240, 245, 255), Enum.Material.Neon, true
 
     denTesla = Instance.new("PointLight", toroidTesla); denTesla.Color, denTesla.Range, denTesla.Brightness = Color3.fromRGB(30, 140, 255), 60, 0
-    sndTesla = Instance.new("Sound", toroidTesla); sndTesla.SoundId, sndTesla.Looped, sndTesla.Volume = "rbxassetid://9113115842", true, 0; sndTesla:Play()
-
+    sndTesla = Instance.new("Sound", toroidTesla); sndTesla.SoundId, sndTesla.Looped, sndTesla.Volume, sndTesla.PlaybackSpeed = "rbxassetid://9112889082", true, 0, 0.83; sndTesla:Play()
+    
     poolTiaTesla = {}
     for p = 1, 24 do
         local vo = Instance.new("Part", cumTesla); vo.Anchored, vo.CanCollide, vo.Material, vo.Color, vo.Transparency = true, false, Enum.Material.Neon, Color3.fromRGB(25, 125, 255), 1
@@ -534,7 +534,7 @@ RunService.Heartbeat:Connect(function(dt)
                     local mucManh = math.clamp((vThuc - 20) / 70, 0.25, 1.8)
                     denTesla.Brightness = math.random(5, 14) * mucManh
                     sndTesla.Volume = math.clamp(2.0 + (mucManh / 1.8) * 1.5, 2.0, 3.5)
-                    sndTesla.PlaybackSpeed = 0.50 + math.random(-3, 4) / 100
+                    sndTesla.PlaybackSpeed = math.clamp(Config.TanSo / 60, 0.5, 1.5)
 
                     if (tick() % 0.045) < dt then
                         for _, item in ipairs(poolTiaTesla) do item.Vo.Transparency, item.Loi.Transparency = 1, 1 end
